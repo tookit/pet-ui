@@ -2,7 +2,14 @@ import type { Metadata } from 'next'
 import Script from 'next/script'
 import { Playfair_Display, Inter, Noto_Sans_SC } from 'next/font/google'
 import { InquiryProvider } from '@/lib/inquiry'
+import {
+  SITE_URL,
+  jsonLdScript,
+  organizationJsonLd,
+  websiteJsonLd,
+} from '@/lib/seo'
 import Nav from '@/components/Nav'
+import { JsonLd } from '@/components/JsonLd'
 import Footer from '@/components/Footer'
 import InquiryBar from '@/components/InquiryBar'
 import QuoteDrawer from '@/components/QuoteDrawer'
@@ -31,6 +38,10 @@ const notoSansSC = Noto_Sans_SC({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: './',
+  },
   title: {
     default: 'Petpallets — Aquarium & Pet Products Wholesale',
     template: '%s | Petpallets',
@@ -68,6 +79,7 @@ export default function RootLayout({
           />
         </noscript>
         <InquiryProvider>
+          <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
           <Nav />
           <main className=''>{children}</main>
           <Footer />

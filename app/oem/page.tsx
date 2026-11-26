@@ -9,11 +9,14 @@ import {
 } from "@phosphor-icons/react/dist/ssr";
 import Button from "@/components/Button";
 import FadeIn from "@/components/FadeIn";
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbJsonLd, faqJsonLd, type FaqItem } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: "OEM / ODM Services",
   description:
     "Full-service private label manufacturing for aquarium and pet products. From concept to carton — tooling, production, QC, export.",
+  alternates: { canonical: "/oem" },
 };
 
 const steps = [
@@ -95,9 +98,41 @@ const caseStudies = [
   },
 ];
 
+const oemFaqs: FaqItem[] = [
+  {
+    question: "What is your minimum order quantity (MOQ) for OEM and private label orders?",
+    answer:
+      "Standard wholesale reorders typically start at 50–200 pcs per SKU depending on the item, while custom OEM tooling projects start at 500+ pcs. Pre-production samples (1–5 pcs) are available before bulk production.",
+  },
+  {
+    question: "How long does OEM sampling and mass production take?",
+    answer:
+      "Average sample lead time is 20–30 days for custom designs or PMS color matching. Mass production lead time is confirmed per quotation based on order volume and packaging customization.",
+  },
+  {
+    question: "What certifications and export terms do you support?",
+    answer:
+      "Our Shantou facility is ISO 9001 certified, and product-level test reports such as CE and RoHS are available on request per SKU. Standard export terms are FOB Shenzhen or FOB Shantou with T/T payment.",
+  },
+  {
+    question: "Can you customize logos, packaging, and instruction manuals?",
+    answer:
+      "Yes. We provide silk screen printing, pad printing, laser engraving, custom color boxes, FSC paper packaging, retail-ready blisters, carton artwork, and multilingual manuals.",
+  },
+];
+
 export default function OEMPage() {
   return (
     <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            { name: "OEM / ODM Services", path: "/oem" },
+          ]),
+          faqJsonLd(oemFaqs),
+        ]}
+      />
       {/* Hero */}
       <section className="section-hero pt-20 pb-16 text-center bg-linear-to-br from-primary-50 to-neutral-0">
         <div className="container-page">
@@ -247,6 +282,38 @@ export default function OEMPage() {
                       {cs.after}
                     </div>
                   </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </FadeIn>
+
+      {/* FAQ */}
+      <FadeIn>
+        <section className="section-faq py-20 bg-neutral-50">
+          <div className="container-page max-w-[800px]">
+            <div className="text-center mb-12">
+              <div className="text-[11px] font-semibold tracking-[0.12em] uppercase text-primary-600 mb-3">
+                Common Questions
+              </div>
+              <h2 className="font-display text-[clamp(24px,3vw,32px)] font-bold text-neutral-900 leading-tight tracking-[-0.02em]">
+                OEM &amp; Wholesale FAQ
+              </h2>
+            </div>
+
+            <div className="flex flex-col gap-4">
+              {oemFaqs.map((faq) => (
+                <div
+                  key={faq.question}
+                  className="bg-neutral-0 border border-neutral-100 rounded-lg p-6"
+                >
+                  <h3 className="text-base font-semibold text-neutral-900 mb-2">
+                    {faq.question}
+                  </h3>
+                  <p className="text-sm text-neutral-500 leading-relaxed">
+                    {faq.answer}
+                  </p>
                 </div>
               ))}
             </div>

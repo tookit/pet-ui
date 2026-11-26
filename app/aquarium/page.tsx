@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Package } from "@phosphor-icons/react/dist/ssr";
 import Breadcrumb from "@/components/Breadcrumb";
+import { JsonLd } from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import {
   fetchCategoryBySlug,
   fetchProductsByCategory,
@@ -13,9 +15,10 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Aquarium Supplies",
+  title: "Aquarium Supplies Wholesale",
   description:
     "Wholesale aquarium supplies: filters, pumps, LED lighting, tanks, CO₂ systems. OEM available. ISO-certified factory.",
+  alternates: { canonical: "/aquarium" },
 };
 
 export default async function AquariumPage({
@@ -51,6 +54,15 @@ export default async function AquariumPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          {
+            name: selectedCategory?.name ?? "Aquarium Supplies",
+            path: categorySlug ? `/aquarium?category=${categorySlug}` : "/aquarium",
+          },
+        ])}
+      />
       {/* Hero */}
       <section className="section-hero pt-16 pb-14 bg-linear-to-br from-primary-50 via-primary-100 to-neutral-0 text-center">
         <div className="container-page">

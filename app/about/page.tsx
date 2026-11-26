@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: "About Us",
   description:
     "ISO-certified manufacturer of aquarium and pet products since 2012. 20,000 m² facility, 60+ countries served. Factory-direct wholesale.",
+  alternates: { canonical: "/about" },
 };
 
 const stats = [

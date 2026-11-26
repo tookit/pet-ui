@@ -14,6 +14,7 @@ export const metadata: Metadata = {
   title: "Contact",
   description:
     "Get in touch with Petpallets. Send a sourcing inquiry, request samples, or ask about OEM services. We respond within 24 hours.",
+  alternates: { canonical: "/contact" },
 };
 
 const contactDetails = [

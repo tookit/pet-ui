@@ -8,7 +8,9 @@ import {
   Check,
 } from "@phosphor-icons/react/dist/ssr";
 import Breadcrumb from "@/components/Breadcrumb";
+import { JsonLd } from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
+import { breadcrumbJsonLd, productJsonLd } from "@/lib/seo";
 import { BuyPanel } from "./BuyPanel";
 import { ProductGallery } from "./ProductGallery";
 import {
@@ -99,6 +101,7 @@ export async function generateMetadata({
   return {
     title: `${product.name} — ${categoryName} Wholesale`,
     description: desc,
+    alternates: { canonical: `/products/${product.slug ?? slug}` },
   };
 }
 
@@ -139,6 +142,21 @@ export default async function ProductDetailPage({
 
   return (
     <>
+      <JsonLd
+        data={[
+          productJsonLd(product),
+          breadcrumbJsonLd([
+            { name: "Home", path: "/" },
+            ...(categorySlug
+              ? [{ name: categoryName, path: `/${categorySlug}` }]
+              : []),
+            {
+              name: product.name,
+              path: `/products/${product.slug ?? product.id}`,
+            },
+          ]),
+        ]}
+      />
       <div className="container-page">
         <Breadcrumb
           items={[

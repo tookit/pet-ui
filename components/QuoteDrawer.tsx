@@ -91,6 +91,15 @@ export default function QuoteDrawer() {
     });
 
     if (result.success) {
+      if (typeof window !== "undefined") {
+        const w = window as Window & { dataLayer?: Record<string, unknown>[] };
+        w.dataLayer = w.dataLayer || [];
+        w.dataLayer.push({
+          event: "generate_lead",
+          lead_type: "rfq_quote",
+          item_count: items.length,
+        });
+      }
       setStatus("success");
       setStatusMessage("Quote request submitted! We'll get back to you within 24 hours.");
       setName(""); setEmail(""); setCompany(""); setPhone(""); setNotes("");

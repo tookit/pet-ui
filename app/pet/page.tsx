@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Package } from "@phosphor-icons/react/dist/ssr";
 import Breadcrumb from "@/components/Breadcrumb";
+import { JsonLd } from "@/components/JsonLd";
 import ProductCard from "@/components/ProductCard";
+import { breadcrumbJsonLd } from "@/lib/seo";
 import {
   fetchCategoryBySlug,
   fetchProductsByCategory,
@@ -13,9 +15,10 @@ import {
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Pet Products",
+  title: "Pet Products Wholesale",
   description:
     "Wholesale pet products: beds, toys, grooming tools, feeders, carriers, accessories. OEM available. ISO-certified.",
+  alternates: { canonical: "/pet" },
 };
 
 function flattenPetCategories(
@@ -63,6 +66,15 @@ export default async function PetPage({
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbJsonLd([
+          { name: "Home", path: "/" },
+          {
+            name: selectedCategory?.name ?? "Pet Products",
+            path: categorySlug ? `/pet?category=${categorySlug}` : "/pet",
+          },
+        ])}
+      />
       {/* Hero */}
       <section className="section-hero pt-16 pb-14 bg-linear-to-br from-accent-100/40 to-neutral-0 text-center">
         <div className="container-page">
