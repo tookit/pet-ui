@@ -21,6 +21,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/pet" },
 };
 
+const AQUARIUM_ROOT_SLUGS = new Set(["aquarium", "fish-aquariums"]);
+
 function flattenPetCategories(
   categories: CategoryTree[],
   depth = 0,
@@ -45,24 +47,48 @@ export default async function PetPage({
   const petNode = categoryTree.find((category) => category.slug === "pet-products");
   const petCategory = petNode
     ?? await fetchCategoryBySlug("pet-products").catch(() => null);
-  const subcategories: CategoryTree[] = petNode?.children ?? [];
+  const subcategories: CategoryTree[] = petNode
+    ? petNode.children
+    : categoryTree.filter((category) => !AQUARIUM_ROOT_SLUGS.has(category.slug));
   const categoryOptions = flattenPetCategories(subcategories);
-  const selectedNode = categoryOptions.find(({ category }) => category.slug === categorySlug)?.category
-    ?? petNode;
+  const selectedNode = categorySlug && categorySlug !== "pet-products"
+    ? categoryOptions.find(({ category }) => category.slug === categorySlug)?.category
+    : petNode;
   const selectedCategory = selectedNode ?? petCategory;
-  const browseCategories = selectedNode?.children ?? [];
+  const isAllPet = !selectedNode || selectedNode.slug === "pet-products";
+  const browseCategories = selectedNode ? selectedNode.children : subcategories;
 
+  const perPage = 24;
   let products: ProductListItem[] = [];
   let totalProducts = 0;
   let lastPage = 1;
   if (selectedCategory) {
-    const res = await fetchProductsByCategory(selectedCategory.id, currentPage, 24).catch(() => null);
+    const res = await fetchProductsByCategory(selectedCategory.id, currentPage, perPage).catch(() => null);
     products = res?.result ?? [];
     totalProducts = res?.total ?? 0;
     lastPage = res?.last_page ?? 1;
+  } else if (subcategories.length > 0) {
+    const results = await Promise.all(
+      subcategories.map((cat) =>
+        fetchProductsByCategory(cat.id, 1, 100).catch(() => null),
+      ),
+    );
+    const byId = new Map<number, ProductListItem>();
+    for (const res of results) {
+      for (const item of res?.result ?? []) {
+        if (!byId.has(item.id)) byId.set(item.id, item);
+      }
+    }
+    const allProducts = Array.from(byId.values()).sort((a, b) =>
+      (b.created_at ?? "").localeCompare(a.created_at ?? ""),
+    );
+    totalProducts = allProducts.length;
+    lastPage = Math.max(1, Math.ceil(totalProducts / perPage));
+    const offset = (currentPage - 1) * perPage;
+    products = allProducts.slice(offset, offset + perPage);
   }
   const categoryUrl = (page: number) =>
-    `/pet?category=${selectedCategory?.slug ?? "pet-products"}&page=${page}`;
+    isAllPet ? `/pet?page=${page}` : `/pet?category=${selectedNode.slug}&page=${page}`;
 
   return (
     <>
@@ -70,8 +96,8 @@ export default async function PetPage({
         data={breadcrumbJsonLd([
           { name: "Home", path: "/" },
           {
-            name: selectedCategory?.name ?? "Pet Products",
-            path: categorySlug ? `/pet?category=${categorySlug}` : "/pet",
+            name: isAllPet ? "Pet Products" : selectedNode.name,
+            path: isAllPet ? "/pet" : `/pet?category=${selectedNode.slug}`,
           },
         ])}
       />
@@ -82,11 +108,11 @@ export default async function PetPage({
             Product Directory
           </div>
           <h1 className="font-display text-[clamp(28px,4vw,44px)] font-bold text-neutral-900 leading-tight tracking-[-0.02em] mb-3">
-            {selectedCategory?.name ?? "Pet Products"}
+            {isAllPet ? "Pet Products" : selectedNode.name}
           </h1>
           <p className="text-base text-neutral-500 max-w-[480px] mx-auto leading-relaxed">
             {selectedCategory?.description ??
-              `Browse ${selectedCategory?.name.toLowerCase() ?? "pet products"} for wholesale sourcing and add products to your inquiry.`}
+              `Browse ${isAllPet ? "pet products" : selectedNode.name.toLowerCase()} for wholesale sourcing and add products to your inquiry.`}
           </p>
         </div>
       </section>
@@ -95,10 +121,12 @@ export default async function PetPage({
         <Breadcrumb
           items={[
             { label: "Home", href: "/" },
-            ...(selectedCategory?.slug !== "pet-products"
-              ? [{ label: "Pet Products", href: "/pet" }]
-              : []),
-            { label: selectedCategory?.name ?? "Pet Products" },
+            ...(isAllPet
+              ? [{ label: "Pet Products" }]
+              : [
+                  { label: "Pet Products", href: "/pet" },
+                  { label: selectedNode.name },
+                ]),
           ]}
         />
 
@@ -111,7 +139,7 @@ export default async function PetPage({
             <select
               name="category"
               className="h-9 px-3 border border-neutral-200 rounded-md text-[13px] text-neutral-700 bg-neutral-0 focus:outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 min-w-[140px]"
-              defaultValue={selectedCategory?.slug ?? "pet-products"}
+              defaultValue={isAllPet ? "pet-products" : selectedNode.slug}
               aria-label="Pet category"
             >
               <option value="pet-products">All Pet Products</option>
