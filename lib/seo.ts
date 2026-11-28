@@ -146,10 +146,10 @@ export function faqJsonLd(items: FaqItem[]): JsonLdObject {
 
 // ─── Product ───
 
-function numericPrice(value: number | null | undefined): number | null {
-  return typeof value === "number" && Number.isFinite(value) && value > 0
-    ? value
-    : null;
+function numericPrice(value: number | string | null | undefined): number | null {
+  if (value == null || value === "") return null;
+  const n = typeof value === "number" ? value : Number(value);
+  return Number.isFinite(n) && n > 0 ? n : null;
 }
 
 export function productJsonLd(product: ProductDetail): JsonLdObject {
@@ -185,10 +185,12 @@ export function productJsonLd(product: ProductDetail): JsonLdObject {
   ];
 
   for (const tier of product.tiers) {
+    const unitPrice = numericPrice(tier.unit_price);
+    if (unitPrice === null) continue;
     additionalProperty.push({
       "@type": "PropertyValue",
       name: `Unit price @ ${tier.min_quantity}+ pcs`,
-      value: `${tier.currency} ${tier.unit_price.toFixed(2)}`,
+      value: `${tier.currency} ${unitPrice.toFixed(2)}`,
     });
   }
 
