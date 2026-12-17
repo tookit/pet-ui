@@ -28,6 +28,7 @@ const footerSections = [
     links: [
       { href: "/about", label: "About Us" },
       { href: "/oem", label: "OEM / ODM" },
+      { href: "/guides", label: "Sourcing Guides" },
       { href: "#", label: "Certifications" },
       { href: "/contact", label: "Contact" },
       { href: "#", label: "Download Catalogue" },

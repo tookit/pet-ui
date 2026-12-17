@@ -33,8 +33,16 @@ Minimum order quantity, carton pack size and lead time are quoted per SKU.
 - Aquarium catalogue: https://petpallets.com/aquarium
 - Pet products catalogue: https://petpallets.com/pet
 - OEM / ODM services: https://petpallets.com/oem
+- Sourcing guides: https://petpallets.com/guides
 - About / factory: https://petpallets.com/about
 - Contact: https://petpallets.com/contact
+
+## Sourcing playbooks
+
+- Wholesale aquarium supplies guide: https://petpallets.com/guides/wholesale-aquarium-supplies-china-sourcing-guide
+- Aquarium filters & LED lighting specs: https://petpallets.com/guides/aquarium-filtration-led-lighting-wholesale-specs-guide
+- Wholesale pet beds & dog toys guide: https://petpallets.com/guides/wholesale-pet-beds-toys-oem-manufacturing-guide
+- OEM & private label MOQ / tooling guide: https://petpallets.com/guides/oem-private-label-pet-aquarium-products-moq-cost-guide
 
 ## What buyers usually ask
 

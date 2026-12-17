@@ -144,6 +144,34 @@ export function faqJsonLd(items: FaqItem[]): JsonLdObject {
   };
 }
 
+export interface ArticleInput {
+  slug: string;
+  title: string;
+  description: string;
+  publishedAt: string;
+  updatedAt: string;
+  category: string;
+}
+
+export function articleJsonLd(article: ArticleInput): JsonLdObject {
+  const url = absoluteUrl(`/guides/${article.slug}`);
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${url}#article`,
+    headline: article.title,
+    description: article.description,
+    articleSection: article.category,
+    datePublished: article.publishedAt,
+    dateModified: article.updatedAt,
+    url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    author: { "@id": ORG_ID },
+    publisher: { "@id": ORG_ID },
+    inLanguage: "en",
+  };
+}
+
 // ─── Product ───
 
 function numericPrice(value: number | string | null | undefined): number | null {

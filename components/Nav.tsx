@@ -11,6 +11,7 @@ const NAV_LINKS = [
   { href: "/aquarium", label: "Aquarium" },
   { href: "/pet", label: "Pet Products" },
   { href: "/oem", label: "OEM / ODM" },
+  { href: "/guides", label: "Guides" },
   { href: "/about", label: "About Us" },
   { href: "/contact", label: "Contact" },
 ];

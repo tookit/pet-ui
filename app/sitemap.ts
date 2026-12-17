@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import type { PaginatedResponse, ProductListItem } from "@/lib/api";
+import { GUIDES } from "@/lib/guides";
 import { SITE_URL } from "@/lib/seo";
 
 // Regenerate hourly: catalogue changes on the minute are irrelevant to crawlers,
@@ -24,8 +25,14 @@ const STATIC_ROUTES: Array<{
   { path: "/aquarium", priority: 0.9, changeFrequency: "weekly" },
   { path: "/pet", priority: 0.9, changeFrequency: "weekly" },
   { path: "/oem", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/guides", priority: 0.8, changeFrequency: "weekly" },
   { path: "/about", priority: 0.6, changeFrequency: "monthly" },
   { path: "/contact", priority: 0.6, changeFrequency: "monthly" },
+  ...GUIDES.map((guide) => ({
+    path: `/guides/${guide.slug}`,
+    priority: 0.7,
+    changeFrequency: "monthly" as const,
+  })),
 ];
 
 interface ProductPage {
